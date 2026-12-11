@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b3122b">
+  <title>Blood Donor Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone">
+    <!-- ✏️ EDIT THESE THREE VALUES -->
+    <div class="student">
+      <span>Name: <strong>Ahana Chakraborty</strong></span>
+      <span>Roll No: <strong>24BHI10099</strong></span>
+      <span>Persona No: <strong>+91 6290520323</strong></span>
+    </div>
+
+    <header class="hero">
+      <svg class="drop" viewBox="0 0 100 130" aria-hidden="true">
+        <path d="M50 4C50 4 8 55 8 85a42 42 0 0 0 84 0C92 55 50 4 50 4Z" fill="#fff"/>
+        <path d="M22 88h18l7-16 11 30 8-14h14" fill="none" stroke="#b3122b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Give blood.<br>Save a life.</h1>
+      <p>Register as a donor in under a minute.</p>
+    </header>
+
+    <main>
+      <form id="donorForm" class="sheet" novalidate>
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name">
+        <small class="error" id="nameErr"></small>
+
+        <label for="age">Age</label>
+        <input id="age" type="number" inputmode="numeric" placeholder="18 to 65">
+        <small class="error" id="ageErr"></small>
+
+        <fieldset>
+          <legend>Blood group</legend>
+          <div class="tiles" id="bloodTiles">
+            <input type="radio" name="bg" id="bgAp" value="A+"><label for="bgAp">A+</label>
+            <input type="radio" name="bg" id="bgAn" value="A-"><label for="bgAn">A-</label>
+            <input type="radio" name="bg" id="bgBp" value="B+"><label for="bgBp">B+</label>
+            <input type="radio" name="bg" id="bgBn" value="B-"><label for="bgBn">B-</label>
+            <input type="radio" name="bg" id="bgABp" value="AB+"><label for="bgABp">AB+</label>
+            <input type="radio" name="bg" id="bgABn" value="AB-"><label for="bgABn">AB-</label>
+            <input type="radio" name="bg" id="bgOp" value="O+"><label for="bgOp">O+</label>
+            <input type="radio" name="bg" id="bgOn" value="O-"><label for="bgOn">O-</label>
+          </div>
+          <small class="error" id="bloodErr"></small>
+        </fieldset>
+
+        <label for="contact">Contact number</label>
+        <input id="contact" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
+        <small class="error" id="contactErr"></small>
+
+        <label for="city">City</label>
+        <input id="city" type="text" placeholder="e.g. Indore" autocomplete="address-level2">
+        <small class="error" id="cityErr"></small>
+
+        <button type="submit" class="primary">Register as donor</button>
+      </form>
+
+      <section id="result" hidden aria-live="polite">
+        <p class="thanks">You're registered. Thank you for stepping up.</p>
+        <article class="id-card">
+          <div class="id-top">
+            <span class="id-label">Blood Donor Card</span>
+            <span class="id-num" id="outId"></span>
+          </div>
+          <div class="id-body">
+            <div class="group" id="outGroup"></div>
+            <dl>
+              <dt>Name</dt><dd id="outName"></dd>
+              <dt>Age</dt><dd id="outAge"></dd>
+              <dt>Contact</dt><dd id="outContact"></dd>
+              <dt>City</dt><dd id="outCity"></dd>
+            </dl>
+          </div>
+        </article>
+        <button type="button" id="again" class="secondary">Register another donor</button>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
